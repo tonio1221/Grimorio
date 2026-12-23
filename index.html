@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <title>Grimório 2024 v6 — Ficha D&D 5e (PHB 2024 • Offline & Persistência Tripla)</title>
+  <title>Grimório 2024 — Ficha D&D 5e (PHB 2024 • Offline)</title>
   <meta name="claude:search" content="Ficha de personagem de D&D 5e com as regras do Livro do Jogador 2024, em português. Atributos, perícias, combate com condições e concentração, inventário com custos e pacotes, grimório com mais de 150 magias pesquisáveis, características de classe e subclasse do nível 1 ao 20, multiclasse e anotações de campanha. Visual escuro de grimório, com rolador de dados (vantagem, desvantagem e fórmulas). Parecido com um D&D Beyond gratuito.">
   <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style>
   <style>@media print{#tabs-bar,#dice-tray,#header-actions,#export-box,#roll-history{display:none!important}*{background:#fff!important;color:#000!important;box-shadow:none!important;text-shadow:none!important}.tab-panel.hidden{display:none!important}input,select,textarea{border:1px solid #999!important}}</style>
@@ -14,6 +14,8 @@
        ========================================================================= */
     :root {
       --bg-950: #08090e;
+      --accent-rgb: 212,175,55;
+      --shade-rgb: 8,9,14;
       --bg-900: #0f1118;
       --bg-850: #151823;
       --bg-800: #1c202f;
@@ -48,6 +50,10 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    html[data-theme="cyberpunk"] { --bg-950:#070710; --bg-900:#0d0e1c; --bg-850:#13152a; --bg-800:#1b1e3b; --bg-700:#2b305c; --gold-300:#a5f3fc; --gold-400:#22d3ee; --gold-500:#06b6d4; --gold-600:#0891b2; --accent-rgb:6,182,212; --shade-rgb:7,7,16; }
+    html[data-theme="crimson"] { --bg-950:#0c0709; --bg-900:#140b0e; --bg-850:#1d1015; --bg-800:#29161e; --bg-700:#3f222e; --gold-300:#fecdd3; --gold-400:#fb7185; --gold-500:#e11d48; --gold-600:#be123c; --accent-rgb:225,29,72; --shade-rgb:12,7,9; }
+    html[data-theme="emerald"] { --bg-950:#060c0a; --bg-900:#0b1512; --bg-850:#11201b; --bg-800:#182d26; --bg-700:#244339; --gold-300:#a7f3d0; --gold-400:#34d399; --gold-500:#10b981; --gold-600:#059669; --accent-rgb:16,185,129; --shade-rgb:6,12,10; }
+
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -57,7 +63,7 @@
       color: var(--text-200);
       font-family: var(--font-sans);
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 14% 8%, rgba(var(--accent-rgb), 0.08) 0%, transparent 45%),
         radial-gradient(circle at 86% 92%, rgba(147, 51, 234, 0.08) 0%, transparent 45%);
       overflow-x: hidden;
     }
@@ -103,12 +109,12 @@
 
     .arcane-card {
       background: linear-gradient(155deg, rgba(21, 24, 35, 0.97), rgba(13, 15, 22, 0.99));
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
       border-radius: 1rem;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       transition: border-color 0.2s ease;
     }
-    .arcane-card:hover { border-color: rgba(212, 175, 55, 0.42); }
+    .arcane-card:hover { border-color: rgba(var(--accent-rgb), 0.42); }
 
     /* Header Bar (z-index: 30 — strictly below tutorial) */
     #header-bar {
@@ -117,7 +123,7 @@
       z-index: 30;
       background: rgba(15, 17, 24, 0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      border-bottom: 1px solid rgba(var(--accent-rgb), 0.28);
       padding: 0.65rem 0;
     }
 
@@ -133,7 +139,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.25);
     }
 
     /* Status Pill for Tri-Layer Persistence */
@@ -215,7 +221,7 @@
       font-weight: 700;
       font-size: 0.75rem;
       padding: 0.45rem 0.8rem;
-      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 3px 10px rgba(var(--accent-rgb), 0.25);
     }
     .btn-gold:hover { filter: brightness(1.08); }
 
@@ -262,13 +268,13 @@
 
     .roll-btn {
       background: var(--bg-850);
-      border: 1px solid rgba(212, 175, 55, 0.38);
+      border: 1px solid rgba(var(--accent-rgb), 0.38);
       color: var(--gold-300);
       font-family: var(--font-mono);
       font-weight: 700;
     }
     .roll-btn:hover {
-      background: rgba(212, 175, 55, 0.18);
+      background: rgba(var(--accent-rgb), 0.18);
       border-color: var(--gold-500);
       transform: translateY(-1px);
     }
@@ -377,7 +383,7 @@
       background: rgba(15, 17, 24, 0.95);
       padding: 0.4rem;
       border-radius: 1rem;
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
     }
     .tab-btn {
       flex: 1;
@@ -394,12 +400,12 @@
       background: var(--gold-500);
       color: var(--bg-950);
       font-weight: 700;
-      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 3px 10px rgba(var(--accent-rgb), 0.25);
     }
 
     /* Stat & Pill Boxes */
     .stat-box {
-      background: rgba(8, 9, 14, 0.78);
+      background: rgba(var(--shade-rgb), 0.78);
       border: 1px solid var(--bg-800);
       border-radius: 0.85rem;
       padding: 0.6rem;
@@ -495,12 +501,12 @@
       border: 2px solid var(--gold-500) !important;
       border-radius: 1.4rem !important;
       padding: 1.5rem !important;
-      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95), 0 0 38px rgba(212, 175, 55, 0.38) !important;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95), 0 0 38px rgba(var(--accent-rgb), 0.38) !important;
     }
     .tour-highlight {
       position: relative !important;
       z-index: 999995 !important;
-      box-shadow: 0 0 0 3px var(--gold-500), 0 0 28px rgba(212, 175, 55, 0.75) !important;
+      box-shadow: 0 0 0 3px var(--gold-500), 0 0 28px rgba(var(--accent-rgb), 0.75) !important;
       border-radius: 1rem !important;
     }
 
@@ -523,7 +529,7 @@
     .dice-bar {
       pointer-events: auto;
       background: rgba(15, 17, 24, 0.96);
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
       border-radius: 1rem;
       padding: 0.4rem 0.6rem;
       display: flex;
@@ -576,20 +582,23 @@
             </span>
           </div>
           <p style="margin:0.15rem 0 0 0; font-size:0.7rem; color:var(--text-400);">
-            PHB 2024 • Multiclasse, Maestrias, Magias Equipadas & Salvamento Triplo
+            PHB 2024 • Multiclasse, Maestrias, Magias Equipadas & Salvamento Automático
           </p>
         </div>
       </div>
 
       <!-- Top Actions -->
       <div id="header-actions" class="flex flex-wrap items-center gap-1-5">
+        <select id="theme-selector" aria-label="Tema de cores" onchange="applyTheme(this.value)" style="width:auto; font-size:0.78rem;">
+          <option value="arcane">✨ Arcano Dourado</option>
+          <option value="cyberpunk">⚡ Neon Cyberpunk</option>
+          <option value="crimson">🩸 Carmesim Sombrio</option>
+          <option value="emerald">🌿 Esmeralda Mística</option>
+        </select>
         <button onclick="openTutorial(0)" class="btn-gold">
           <span>📖</span> <span>? Tutorial</span>
         </button>
 
-        <button onclick="copyShareableSheetLink()" class="btn-sky" title="Gera um link com toda a ficha embutida para salvar nos Favoritos ou enviar no WhatsApp">
-          <span>🔗</span> <span>Copiar Link Salvo</span>
-        </button>
 
         <button onclick="openResetConfirm()" class="btn-danger" title="Limpar todos os campos da ficha">
           <span>🧹</span> <span>Zerar</span>
@@ -676,7 +685,7 @@
 
           <!-- Live Multiclass Summary Pills -->
           <div id="header-multiclass-pills" class="flex flex-wrap items-center gap-1-5"
-            style="min-height:1.85rem; background:rgba(8,9,14,0.75); padding:0.35rem 0.65rem; border-radius:0.75rem; border:1px solid rgba(147,51,234,0.3);">
+            style="min-height:1.85rem; background:rgba(var(--shade-rgb),0.75); padding:0.35rem 0.65rem; border-radius:0.75rem; border:1px solid rgba(147,51,234,0.3);">
             <span style="font-size:0.7rem; color:var(--text-400);">Selecione uma classe ou clique em <strong style="color:var(--purple-300);">+ Multiclasse</strong></span>
           </div>
 
@@ -698,7 +707,7 @@
         </div>
 
         <!-- 2024 Special Rules: Heroic Inspiration & Exhaustion (0-6) -->
-        <div style="background:rgba(8,9,14,0.82); border:1px solid var(--bg-700); border-radius:0.85rem; padding:0.75rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.6rem;">
+        <div style="background:rgba(var(--shade-rgb),0.82); border:1px solid var(--bg-700); border-radius:0.85rem; padding:0.75rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.6rem;">
           <div class="flex items-center justify-between">
             <div>
               <span style="font-size:0.78rem; font-weight:700; color:var(--gold-300); display:block;">✨ Inspiração Heroica</span>
@@ -908,27 +917,27 @@
           📖 Aparência, Personalidade & História do Personagem
         </h3>
         <div class="grid-6-cols">
-          <div style="background:rgba(8,9,14,0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="field-label">Idade</label>
             <input id="char-age" type="text" placeholder="Ex: 28 anos" oninput="updateField('age', this.value)" style="border:none; background:transparent; padding:0.15rem 0;" />
           </div>
-          <div style="background:rgba(8,9,14,0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="field-label">Altura</label>
             <input id="char-height" type="text" placeholder="Ex: 1,75 m" oninput="updateField('height', this.value)" style="border:none; background:transparent; padding:0.15rem 0;" />
           </div>
-          <div style="background:rgba(8,9,14,0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="field-label">Peso</label>
             <input id="char-weight" type="text" placeholder="Ex: 74 kg" oninput="updateField('weight', this.value)" style="border:none; background:transparent; padding:0.15rem 0;" />
           </div>
-          <div style="background:rgba(8,9,14,0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="field-label">Olhos</label>
             <input id="char-eyes" type="text" placeholder="Ex: Castanhos" oninput="updateField('eyes', this.value)" style="border:none; background:transparent; padding:0.15rem 0;" />
           </div>
-          <div style="background:rgba(8,9,14,0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="field-label">Pele</label>
             <input id="char-skin" type="text" placeholder="Ex: Morena" oninput="updateField('skin', this.value)" style="border:none; background:transparent; padding:0.15rem 0;" />
           </div>
-          <div style="background:rgba(8,9,14,0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.45rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="field-label">Cabelo</label>
             <input id="char-hair" type="text" placeholder="Ex: Preto" oninput="updateField('hair', this.value)" style="border:none; background:transparent; padding:0.15rem 0;" />
           </div>
@@ -1022,7 +1031,7 @@
             </div>
           </div>
 
-          <div id="armor-details-box" style="background:rgba(8,9,14,0.82); padding:0.65rem; border-radius:0.75rem; border:1px solid var(--bg-800); font-size:0.76rem; color:var(--text-300);"></div>
+          <div id="armor-details-box" style="background:rgba(var(--shade-rgb),0.82); padding:0.65rem; border-radius:0.75rem; border:1px solid var(--bg-800); font-size:0.76rem; color:var(--text-300);"></div>
         </div>
 
         <div class="arcane-card" style="padding:1rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
@@ -1043,7 +1052,7 @@
                 <span style="font-size:0.65rem; font-weight:700; color:#22d3ee; display:block;">PE</span>
                 <input id="coin-ep" type="number" min="0" value="0" onchange="updateCoin('ep', this.value)" class="font-mono text-center" style="border:none; background:transparent; padding:0.15rem 0; font-weight:700;" />
               </div>
-              <div style="background:var(--bg-950); padding:0.45rem; border-radius:0.75rem; border:1px solid rgba(212,175,55,0.55);">
+              <div style="background:var(--bg-950); padding:0.45rem; border-radius:0.75rem; border:1px solid rgba(var(--accent-rgb),0.55);">
                 <span style="font-size:0.65rem; font-weight:700; color:var(--gold-400); display:block;">PO</span>
                 <input id="coin-gp" type="number" min="0" value="0" onchange="updateCoin('gp', this.value)" class="font-mono text-center" style="border:none; background:transparent; padding:0.15rem 0; font-weight:700; color:var(--gold-300);" />
               </div>
@@ -1054,7 +1063,7 @@
             </div>
           </div>
 
-          <div style="background:rgba(8,9,14,0.75); padding:0.7rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.75); padding:0.7rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
             <div class="flex items-center justify-between" style="font-size:0.75rem; margin-bottom:0.35rem;">
               <span style="font-weight:700; color:var(--gold-300);">⚖️ Capacidade de Carga (Força × 7,5 kg)</span>
               <span id="weight-summary" class="font-mono" style="font-weight:700;">0.0 / 75.0 kg</span>
@@ -1078,7 +1087,7 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.5rem; background:rgba(8,9,14,0.65); padding:0.6rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.5rem; background:rgba(var(--shade-rgb),0.65); padding:0.6rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
           <input id="custom-item-name" type="text" placeholder="Nome do item personalizado..." />
           <select id="custom-item-cat">
             <option value="Equipamento">Equipamento</option>
@@ -1092,7 +1101,7 @@
           </select>
           <input id="custom-item-weight" type="number" step="0.1" min="0" placeholder="Peso (kg)" class="font-mono" />
           <input id="custom-item-desc" type="text" placeholder="Descrição / efeito (opcional)" />
-          <button onclick="addCustomItem()" class="btn-dark" style="border-color:rgba(212,175,55,0.45); color:var(--gold-300);">+ Criar Item</button>
+          <button onclick="addCustomItem()" class="btn-dark" style="border-color:rgba(var(--accent-rgb),0.45); color:var(--gold-300);">+ Criar Item</button>
         </div>
 
         <div id="inventory-list" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
@@ -1258,7 +1267,7 @@
             <button onclick="addFeatFromCatalog()" class="btn-gold">+ Do catálogo</button>
             <span style="font-size:0.66rem; color:var(--text-400); width:100%;">Resumos dos talentos do PHB 2024, escritos de memória: confira o texto no livro.</span>
           </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:0.5rem; background:rgba(8,9,14,0.75); padding:0.6rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
+          <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:0.5rem; background:rgba(var(--shade-rgb),0.75); padding:0.6rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
             <input id="custom-feat-name" type="text" placeholder="Nome do Talento..." />
             <input id="custom-feat-desc" type="text" placeholder="Descrição do efeito..." />
             <button onclick="addCustomFeat()" class="btn-gold">+ Adicionar</button>
@@ -1331,7 +1340,7 @@
         <button onclick="closeQuickMulticlassModal()" class="btn-dark" style="padding:0.25rem 0.55rem;">✕</button>
       </div>
 
-      <div style="display:grid; grid-template-columns: 7fr 2fr 3fr; gap:0.5rem; align-items:end; background:rgba(8,9,14,0.85); padding:0.75rem; border-radius:0.85rem; border:1px solid var(--bg-800);">
+      <div style="display:grid; grid-template-columns: 7fr 2fr 3fr; gap:0.5rem; align-items:end; background:rgba(var(--shade-rgb),0.85); padding:0.75rem; border-radius:0.85rem; border:1px solid var(--bg-800);">
         <div>
           <label class="field-label" style="color:var(--purple-300);">Nova Classe</label>
           <select id="modal-mc-class" onchange="previewModalMcPrereq()"></select>
@@ -1362,7 +1371,7 @@
     <div class="arcane-card" style="max-width:26rem; width:100%; padding:1.35rem; border-color:rgba(225,29,72,0.55); display:flex; flex-direction:column; gap:0.85rem;">
       <h3 class="font-display" style="margin:0; font-size:1.05rem; color:var(--rose-400);">🧹 Zerar Ficha Completa?</h3>
       <p style="margin:0; font-size:0.78rem; color:var(--text-200); line-height:1.5;">
-        Isso apagará todos os dados preenchidos atualmente e deixará a ficha 100% em branco novamente. Clique em <strong>Exportar</strong> ou <strong>Copiar Link Salvo</strong> antes se quiser guardar uma cópia.
+        Isso apagará todos os dados preenchidos atualmente e deixará a ficha 100% em branco novamente. Clique em <strong>Exportar</strong> antes se quiser guardar uma cópia.
       </p>
       <div class="flex items-center justify-end gap-2">
         <button onclick="closeResetConfirm()" class="btn-dark">Cancelar</button>
@@ -1393,7 +1402,7 @@
       <button onclick="rollRawDice(8)" class="roll-btn" style="padding:0.3rem 0.55rem; font-size:0.75rem;">d8</button>
       <button onclick="rollRawDice(10)" class="roll-btn" style="padding:0.3rem 0.55rem; font-size:0.75rem;">d10</button>
       <button onclick="rollRawDice(12)" class="roll-btn" style="padding:0.3rem 0.55rem; font-size:0.75rem;">d12</button>
-      <button onclick="rollRawDice(20)" class="roll-btn" style="padding:0.3rem 0.7rem; font-size:0.78rem; background:rgba(212,175,55,0.22); border-color:var(--gold-500);">d20</button>
+      <button onclick="rollRawDice(20)" class="roll-btn" style="padding:0.3rem 0.7rem; font-size:0.78rem; background:rgba(var(--accent-rgb),0.22); border-color:var(--gold-500);">d20</button>
       <button onclick="rollRawDice(100)" class="roll-btn" style="padding:0.3rem 0.55rem; font-size:0.75rem;">d100</button>
     </div>
     <div id="roll-history" class="arcane-card hidden" style="pointer-events:auto; padding:0.6rem 0.8rem; width:100%; max-width:19rem; max-height:11rem; overflow:auto;">
@@ -1415,7 +1424,7 @@
   <div id="tutorial-overlay" class="hidden">
     <div id="tutorial-card" style="display:flex; flex-direction:column; gap:0.95rem;">
       <div class="flex items-center justify-between">
-        <span id="tour-step-badge" class="font-mono" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; padding:0.25rem 0.65rem; border-radius:999px; background:rgba(212,175,55,0.2); color:var(--gold-300); border:1px solid rgba(212,175,55,0.45);">
+        <span id="tour-step-badge" class="font-mono" style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; padding:0.25rem 0.65rem; border-radius:999px; background:rgba(var(--accent-rgb),0.2); color:var(--gold-300); border:1px solid rgba(var(--accent-rgb),0.45);">
           Passo 1 de 6
         </span>
         <button onclick="closeTutorial()" class="btn-dark" style="padding:0.28rem 0.65rem;">✕ Fechar Guia</button>
@@ -1423,7 +1432,7 @@
 
       <h2 id="tour-title" class="font-display" style="margin:0; font-size:1.2rem; color:var(--gold-300); line-height:1.3;"></h2>
       <p id="tour-desc" style="margin:0; font-size:0.86rem; color:var(--text-100); line-height:1.55;"></p>
-      <div id="tour-tip-box" style="background:var(--bg-950); border:1px solid rgba(212,175,55,0.42); border-radius:0.85rem; padding:0.75rem; font-size:0.76rem; color:var(--amber-300); line-height:1.45;"></div>
+      <div id="tour-tip-box" style="background:var(--bg-950); border:1px solid rgba(var(--accent-rgb),0.42); border-radius:0.85rem; padding:0.75rem; font-size:0.76rem; color:var(--amber-300); line-height:1.45;"></div>
 
       <div class="flex items-center gap-2">
         <input id="tour-dont-show" type="checkbox" onchange="toggleDontShowTour(this.checked)" style="width:1rem; height:1rem; accent-color:var(--gold-500); cursor:pointer;" />
@@ -2613,7 +2622,7 @@ Ma|20|Magias Assinatura|Duas magias de 3º círculo sempre preparadas, grátis u
     function subBlock(c) {
       const sd = getSubFor(c); if (!sd) return "";
       const got = sd.rows.filter(x => x.lv <= c.level), lock = sd.rows.filter(x => x.lv > c.level);
-      return `<div style="background:rgba(8,9,14,0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid var(--emerald-400);"><div style="color:var(--emerald-400); font-weight:700; margin-bottom:0.25rem;">Subclasse: ${esc(sd.name)}</div>${got.length ? got.map(x => `<p style="margin:0 0 0.25rem 0;"><b style="color:var(--gold-300);">Nv ${x.lv} · ${esc(x.name)}</b> — ${esc(x.desc)}</p>`).join("") : '<p style="margin:0; color:var(--text-400);">As características da subclasse começam no nível 3.</p>'}${lock.length ? `<p style="margin:0.25rem 0 0 0; font-size:0.68rem; color:var(--text-400);">Ainda por vir: ${lock.map(x => `Nv ${x.lv} ${esc(x.name)}`).join(" • ")}</p>` : ""}</div>`;
+      return `<div style="background:rgba(var(--shade-rgb),0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid var(--emerald-400);"><div style="color:var(--emerald-400); font-weight:700; margin-bottom:0.25rem;">Subclasse: ${esc(sd.name)}</div>${got.length ? got.map(x => `<p style="margin:0 0 0.25rem 0;"><b style="color:var(--gold-300);">Nv ${x.lv} · ${esc(x.name)}</b> — ${esc(x.desc)}</p>`).join("") : '<p style="margin:0; color:var(--text-400);">As características da subclasse começam no nível 3.</p>'}${lock.length ? `<p style="margin:0.25rem 0 0 0; font-size:0.68rem; color:var(--text-400);">Ainda por vir: ${lock.map(x => `Nv ${x.lv} ${esc(x.name)}`).join(" • ")}</p>` : ""}</div>`;
     }
     // ===== Limites de truques e magias preparadas (PHB 2024, classe principal) =====
     const _P1 = [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 17, 18, 18, 19, 20, 21, 22];
@@ -2685,7 +2694,7 @@ Patrono Grande Antigo|Criar Servo::Ação: toca um humanoide Incapacitado, que f
       for (let l = 1; l <= 20; l++) {
         const arc = l >= 17 ? "6º–9º" : l >= 15 ? "6º–8º" : l >= 13 ? "6º–7º" : l >= 11 ? "6º" : "—";
         const names = (CF_ROWS.Br || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${2 + (l >= 4 ? 1 : 0) + (l >= 10 ? 1 : 0)}</td><td>${PREP_TBL.Bruxo[l - 1]}</td><td>${cnt[l - 1]}× ${lev[l - 1]}º</td><td>${INV_BR[l - 1]}</td><td>${arc}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Bruxo (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:34rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Truques</th><th>Preparadas</th><th>Espaços de Pacto</th><th>Invocações</th><th>Arcana</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -2732,7 +2741,7 @@ Trilha do Fanático|Fúria dos Deuses::Ao ativar a Fúria, você pode assumir um
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Bb || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${rages(l)}</td><td>+${dmg(l)}</td><td>${mast(l)}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Bárbaro (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:30rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Fúrias</th><th>Dano da Fúria</th><th>Maestrias</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -2783,7 +2792,7 @@ Juramento da Vingança|Anjo Vingador::Ação Bônus: por 10 minutos você ganha 
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Pa || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${5 * l}</td><td>${l < 3 ? "—" : l >= 11 ? 3 : 2}</td><td>2</td><td>${PREP_TBL.Paladino[l - 1]}</td><td>${HALF[l - 1].join("/")}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Paladino (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:36rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Reserva de Cura</th><th>Canalizar Divindade</th><th>Maestrias</th><th>Preparadas</th><th>Espaços (1º/2º/…)</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -2829,7 +2838,7 @@ Domínio da Guerra|Avatar da Batalha::Você tem resistência a dano Concussão, 
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Cl || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${l < 2 ? "—" : l >= 18 ? 4 : l >= 6 ? 3 : 2}</td><td>${3 + (l >= 4 ? 1 : 0) + (l >= 10 ? 1 : 0)}</td><td>${PREP_TBL["Clérigo"][l - 1]}</td><td>${FULL_SLOTS[l - 1].join("/")}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Clérigo (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:34rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Canalizar Divindade</th><th>Truques</th><th>Preparadas</th><th>Espaços (1º/2º/…)</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -2875,7 +2884,7 @@ Círculo das Estrelas|Cheio de Estrelas::Na Forma Estrelada, você tem resistên
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Dr || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         const uses = l < 2 ? "—" : l >= 17 ? 4 : l >= 6 ? 3 : 2, forms = l < 2 ? "—" : l >= 8 ? 8 : l >= 4 ? 6 : 4, cr = l < 2 ? "—" : l >= 8 ? "1" : l >= 4 ? "1/2" : "1/4";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${uses}</td><td>${forms}</td><td>${cr}</td><td>${2 + (l >= 4 ? 1 : 0) + (l >= 10 ? 1 : 0)}</td><td>${PREP_TBL["Druida"][l - 1]}</td><td>${FULL_SLOTS[l - 1].join("/")}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
@@ -2920,7 +2929,7 @@ Feitiçaria Selvagem|Surto Domado::Uma vez por descanso longo, você pode escolh
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Fe || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${l < 2 ? "—" : l}</td><td>${l < 2 ? "—" : l >= 17 ? 6 : l >= 10 ? 4 : 2}</td><td>${4 + (l >= 4 ? 1 : 0) + (l >= 10 ? 1 : 0)}</td><td>${PREP_TBL["Feiticeiro"][l - 1]}</td><td>${FULL_SLOTS[l - 1].join("/")}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Feiticeiro (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:36rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Pontos de Feitiçaria</th><th>Metamagias</th><th>Truques</th><th>Preparadas</th><th>Espaços (1º/2º/…)</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -2972,7 +2981,7 @@ Caçador|Defesa Superior do Caçador::Reação ao sofrer dano: você ganha resis
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Pt || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${l >= 17 ? 6 : l >= 13 ? 5 : l >= 9 ? 4 : l >= 5 ? 3 : 2}</td><td>2</td><td>${PREP_TBL.Patrulheiro[l - 1]}</td><td>${HALF_SLOTS[l - 1].join("/")}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Patrulheiro (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:34rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Inimigo Favorito (usos grátis)</th><th>Maestrias</th><th>Preparadas</th><th>Espaços (1º/2º/…)</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -3010,7 +3019,7 @@ Colégio da Bravura|Magia de Batalha::Quando você usa a ação para conjurar um
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Bd || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>d${l >= 15 ? 12 : l >= 10 ? 10 : l >= 5 ? 8 : 6}</td><td>${2 + (l >= 4 ? 1 : 0) + (l >= 10 ? 1 : 0)}</td><td>${PREP_TBL["Bardo"][l - 1]}</td><td>${FULL_SLOTS[l - 1].join("/")}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Bardo (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:32rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Dado de Inspiração</th><th>Truques</th><th>Preparadas</th><th>Espaços (1º/2º/…)</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><div style="font-size:0.64rem; color:var(--text-400); margin-top:0.2rem;">Usos da Inspiração Bárdica por descanso: igual ao seu mod. de Carisma (mínimo 1).</div></details>`;
@@ -3060,7 +3069,7 @@ Guerreiro Psiônico|Mestre Telecinético::Você conjura Telecinese sem gastar es
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Gu || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${l >= 10 ? 4 : l >= 4 ? 3 : 2}</td><td>${l >= 16 ? 6 : l >= 10 ? 5 : l >= 4 ? 4 : 3}</td><td>${l < 2 ? "—" : l >= 17 ? 2 : 1}</td><td>${l < 9 ? "—" : l >= 17 ? 3 : l >= 13 ? 2 : 1}</td><td>${l >= 20 ? 4 : l >= 11 ? 3 : l >= 5 ? 2 : 1}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Guerreiro (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:34rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Retomar o Fôlego</th><th>Maestrias</th><th>Surto de Ação</th><th>Indomável</th><th>Ataques</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -3108,7 +3117,7 @@ Lâmina Espiritual|Rasgar Mente::Ao causar Ataque Furtivo com as lâminas, o alv
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.La || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${Math.ceil(l / 2)}d6</td><td>2</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Ladino (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:26rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Ataque Furtivo</th><th>Maestrias</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -3147,7 +3156,7 @@ Ilusionista|Realidade Ilusória::Ao conjurar uma magia de Ilusão com espaço, v
       const rows = [];
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Ma || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>${3 + (l >= 4 ? 1 : 0) + (l >= 10 ? 1 : 0)}</td><td>${PREP_TBL["Mago"][l - 1]}</td><td>${FULL_SLOTS[l - 1].join("/")}</td><td>${Math.ceil(l / 2)}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Mago (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:34rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Truques</th><th>Preparadas</th><th>Espaços (1º/2º/…)</th><th>Rec. Arcana (soma de círculos)</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div><div style="font-size:0.64rem; color:var(--text-400); margin-top:0.2rem;">Recuperação Arcana: nenhum espaço recuperado pode ser de 6º círculo ou maior.</div></details>`;
@@ -3195,7 +3204,7 @@ Guerreiro da Mão Aberta|Palma Vibrante::Ao acertar um ataque desarmado, você g
       const rows = [], mov = l => l >= 18 ? "9" : l >= 14 ? "7,5" : l >= 10 ? "6" : l >= 6 ? "4,5" : "3";
       for (let l = 1; l <= 20; l++) {
         const names = (CF_ROWS.Mo || []).filter(x => x.lv === l && x.name !== "Subclasse" && x.name !== "Característica de Subclasse" && !x.name.startsWith("Aumento")).map(x => x.name).join(", ");
-        const cur = l === c.level ? "background:rgba(212,175,55,0.18);" : "";
+        const cur = l === c.level ? "background:rgba(var(--accent-rgb),0.18);" : "";
         rows.push(`<tr style="${cur}"><td>${l}</td><td>+${Math.ceil(l / 4) + 1}</td><td>d${l >= 17 ? 12 : l >= 11 ? 10 : l >= 5 ? 8 : 6}</td><td>${l < 2 ? "—" : l}</td><td>${l < 2 ? "—" : "+" + mov(l) + " m"}</td><td style="text-align:left;">${esc(names) || "—"}</td></tr>`);
       }
       return `<details style="margin-top:0.4rem;"><summary style="cursor:pointer; font-size:0.74rem; font-weight:700; color:var(--gold-300);">📊 Tabela de progressão do Monge (nível 1 a 20)</summary><div style="overflow-x:auto; margin-top:0.4rem;"><table style="border-collapse:collapse; font-size:0.68rem; text-align:center; min-width:32rem;"><thead><tr style="color:var(--gold-300);"><th>Nv</th><th>Prof.</th><th>Dado de Artes Marciais</th><th>Pontos de Foco</th><th>Mov. sem Armadura</th><th style="text-align:left;">Características</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></details>`;
@@ -3204,7 +3213,7 @@ Guerreiro da Mão Aberta|Palma Vibrante::Ao acertar um ataque desarmado, você g
     function renderClassFeatures() {
       const el = document.getElementById("class-features-card"); if (!el) return;
       const all = getAllCharacterClasses();
-      const line = (r, dim) => `<div style="font-size:0.74rem; padding:0.3rem 0.5rem; border-radius:0.5rem; background:rgba(8,9,14,${dim ? "0.35" : "0.68"}); ${dim ? "opacity:0.75;" : ""}"><b style="color:var(--gold-300);">Nv ${r.lv} · ${esc(r.name)}</b>${r.sub ? ' <span style="font-size:0.6rem; padding:0 0.35rem; border:1px solid var(--bg-700); border-radius:0.6rem; color:var(--emerald-400);">SUBCLASSE</span>' : ""} <span style="color:var(--text-300);">— ${esc(r.desc)}</span>${detailHtml(r)}</div>`;
+      const line = (r, dim) => `<div style="font-size:0.74rem; padding:0.3rem 0.5rem; border-radius:0.5rem; background:rgba(var(--shade-rgb),${dim ? "0.35" : "0.68"}); ${dim ? "opacity:0.75;" : ""}"><b style="color:var(--gold-300);">Nv ${r.lv} · ${esc(r.name)}</b>${r.sub ? ' <span style="font-size:0.6rem; padding:0 0.35rem; border:1px solid var(--bg-700); border-radius:0.6rem; color:var(--emerald-400);">SUBCLASSE</span>' : ""} <span style="color:var(--text-300);">— ${esc(r.desc)}</span>${detailHtml(r)}</div>`;
       const body = all.length ? all.map(c => {
         let rows = CF_ROWS[CF_ABBR[c.className]] || [];
         const sd = getSubFor(c);
@@ -3361,7 +3370,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
     function removeCustomSpell(id){sheet.customSpells=(sheet.customSpells||[]).filter(s=>s.id!==id);sheet.equippedSpells=(sheet.equippedSpells||[]).filter(x=>x!==id);saveSheet();renderSpellsTab();}
 
     // =========================================================================
-    // 2. SISTEMA TRIPLO DE PERSISTÊNCIA (LOCALSTORAGE + INDEXEDDB + URL HASH)
+    // 2. PERSISTÊNCIA (LOCALSTORAGE + INDEXEDDB)
     // =========================================================================
 
     const STORAGE_KEY = "grimorio_dnd_2024_multiclasse_v4";
@@ -3884,34 +3893,6 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
       }
     }
 
-    // URL Hash Encoding/Decoding (Layer 3: Bookmarkable / Shareable Link)
-    function encodeSheetToUrlHash(dataObj) {
-      try {
-        const jsonStr = JSON.stringify(dataObj);
-        const bytes = new TextEncoder().encode(jsonStr);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return "#ficha=" + encodeURIComponent(btoa(bin));
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function decodeSheetFromUrlHash() {
-      try {
-        const hash = window.location.hash || "";
-        if (!hash.startsWith("#ficha=")) return null;
-        const b64 = decodeURIComponent(hash.slice(7));
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const jsonStr = new TextDecoder().decode(bytes);
-        return JSON.parse(jsonStr);
-      } catch (e) {
-        return null;
-      }
-    }
-
     function updateStorageStatusPill() {
       const pill = document.getElementById("storage-status-pill");
       if (!pill) return;
@@ -3921,33 +3902,19 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         pill.title = "Salvamento automático ativo neste navegador (localStorage + IndexedDB).";
       } else {
         pill.className = "storage-pill storage-temp";
-        pill.innerHTML = "🟠 Sessão Temporária (Use Exportar ou Link)";
-        pill.title = "Este visualizador/aba anônima limpa dados ao fechar. Use 'Copiar Link Salvo' ou 'Exportar' para guardar!";
+        pill.innerHTML = "🟠 Sessão Temporária (Use Exportar)";
+        pill.title = "Este visualizador/aba anônima limpa dados ao fechar. Use 'Exportar' para guardar!";
       }
     }
 
     async function initAndLoadSheet() {
-      // 1. Check if opened from a saved URL link (#ficha=...)
-      const fromUrl = decodeSheetFromUrlHash();
-      if (fromUrl) {
-        sheet = normalizeImportedCharacter(fromUrl);
-      } else {
-        // 2. Try localStorage first
-        let loaded = null;
-        try {
-          const rawLs = localStorage.getItem(STORAGE_KEY);
-          if (rawLs) loaded = JSON.parse(rawLs);
-        } catch (e) {}
-
-        // 3. Fallback to IndexedDB
-        if (!loaded) {
-          loaded = await loadFromIndexedDB();
-        }
-
-        if (loaded && typeof loaded === "object") {
-          sheet = normalizeImportedCharacter(loaded);
-        }
-      }
+      let loaded = null;
+      try {
+        const rawLs = localStorage.getItem(STORAGE_KEY);
+        if (rawLs) loaded = JSON.parse(rawLs);
+      } catch (e) {}
+      if (!loaded) loaded = await loadFromIndexedDB();
+      if (loaded && typeof loaded === "object") sheet = normalizeImportedCharacter(loaded);
 
       // Verify whether browser allows persistent storage across reloads
       const isSandboxedOrigin = window.location.protocol === "blob:" || window.location.origin === "null";
@@ -3960,10 +3927,6 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         storageHealthy = false;
       }
 
-      if (fromUrl) {
-        await saveSheet(true);
-        showToast("🔗 Ficha carregada pelo Link Salvo!");
-      }
       updateStorageStatusPill();
     }
 
@@ -3976,51 +3939,14 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
       } catch (e) {}
 
       const idbOk = await saveToIndexedDB(sheet);
+      // Sem espaço no localStorage: tira a cópia antiga para a próxima visita ler a do IndexedDB.
+      if (!lsOk && idbOk) { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
       const isSandboxedOrigin = window.location.protocol === "blob:" || window.location.origin === "null";
       storageHealthy = !isSandboxedOrigin && (lsOk || idbOk);
-
-      // Keep URL hash updated silently if already using a link or in temporary mode
-      if (false) {
-        const hashStr = encodeSheetToUrlHash(sheet);
-        if (hashStr && hashStr.length < 32000) {
-          try {
-            history.replaceState(null, "", hashStr);
-          } catch (e) {}
-        }
-      }
 
       updateStorageStatusPill();
     }
 
-    function copyShareableSheetLink() {
-      showToast("Links com a ficha embutida não funcionam aqui. Copie o JSON e use Colar JSON em outro aparelho.");
-      openExportBox();
-      return;
-      const hashStr = encodeSheetToUrlHash(sheet);
-      if (!hashStr) {
-        showToast("❌ Não foi possível gerar o link da ficha.");
-        return;
-      }
-      try {
-        history.replaceState(null, "", hashStr);
-      } catch (e) {}
-
-      const fullUrl = window.location.href.split("#")[0] + hashStr;
-      const tempInput = document.createElement("textarea");
-      tempInput.value = fullUrl;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand("copy");
-        hasUnsavedSessionChanges = false;
-        showToast("🔗 Link da ficha copiado! Salve nos Favoritos (Ctrl+D) ou cole no WhatsApp.");
-      } catch (e) {
-        showToast("⚠️ Link gerado na barra de endereço! Pressione Ctrl+D para salvar nos Favoritos.");
-      }
-      document.body.removeChild(tempInput);
-    }
-
-    // Warn before closing tab if running in a temporary/sandboxed viewer with unsaved edits
     window.addEventListener("beforeunload", (e) => {
       if (!storageHealthy && hasUnsavedSessionChanges && (sheet.name || sheet.charClass)) {
         e.preventDefault();
@@ -4283,7 +4209,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
       const masteryGrid = document.getElementById("mastery-reference-grid");
       if (masteryGrid) {
         masteryGrid.innerHTML = Object.entries(WEAPON_MASTERIES_2024).map(([title, desc]) => `
-          <div style="background:rgba(8,9,14,0.8); padding:0.65rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
+          <div style="background:rgba(var(--shade-rgb),0.8); padding:0.65rem; border-radius:0.75rem; border:1px solid var(--bg-800);">
             <div style="font-weight:700; font-size:0.76rem; color:var(--gold-300); margin-bottom:0.2rem;">★ ${title}</div>
             <p style="margin:0; font-size:0.7rem; color:var(--text-400); line-height:1.4;">${desc}</p>
           </div>
@@ -4370,7 +4296,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
       } else {
         const badges = allClasses.map(c => `
           <span class="pill-badge" style="${c.isPrimary
-            ? "background:rgba(212,175,55,0.2); color:var(--gold-300); border:1px solid rgba(212,175,55,0.45);"
+            ? "background:rgba(var(--accent-rgb),0.2); color:var(--gold-300); border:1px solid rgba(var(--accent-rgb),0.45);"
             : "background:rgba(147,51,234,0.25); color:var(--purple-300); border:1px solid rgba(192,132,252,0.45);"}">
             ${c.className} ${c.level}
             ${!c.isPrimary ? `<button onclick="removeExtraClass(${c.extraIdx})" title="Remover classe" style="background:none; border:none; color:inherit; padding:0 0 0 0.2rem; font-weight:700;">✕</button>` : ""}
@@ -4556,7 +4482,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         const isProf = !!(sheet.saveProfs && sheet.saveProfs[ab]);
         const total = mods[ab] + (isProf ? prof : 0);
         return `
-          <div class="flex items-center justify-between" style="background:rgba(8,9,14,0.68); padding:0.4rem 0.7rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div class="flex items-center justify-between" style="background:rgba(var(--shade-rgb),0.68); padding:0.4rem 0.7rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <label class="flex items-center gap-2" style="cursor:pointer; font-size:0.78rem; color:${isProf ? "var(--text-100)" : "var(--text-400)"}; font-weight:${isProf ? "600" : "400"};">
               <input type="checkbox" ${isProf ? "checked" : ""} onchange="toggleSaveProf('${ab}')" style="accent-color:var(--emerald-400); cursor:pointer;" />
               <span>${info.full}</span>
@@ -4580,7 +4506,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
           ? "background:rgba(52,211,153,0.22); color:var(--emerald-300); border-color:rgba(52,211,153,0.5);"
           : "background:var(--bg-900); color:var(--text-500); border-color:var(--bg-700);";
         return `
-          <div class="flex items-center justify-between" style="background:rgba(8,9,14,0.68); padding:0.35rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+          <div class="flex items-center justify-between" style="background:rgba(var(--shade-rgb),0.68); padding:0.35rem 0.6rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
             <div class="flex items-center gap-2">
               <button onclick="cycleSkillRank('${sk.id}')" title="Alternar: Sem Proficiência (—) / Proficiente (P) / Especialização (E)"
                 class="font-mono" style="width:1.55rem; height:1.55rem; padding:0; font-size:0.68rem; font-weight:700; ${rankStyle}">
@@ -4613,14 +4539,14 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         const masteryDesc = WEAPON_MASTERIES_2024[wData.mastery] || "";
 
         return `
-          <div style="background:rgba(8,9,14,0.82); border:1px solid ${wItem.masteryActive ? "rgba(212,175,55,0.55)" : "var(--bg-800)"}; border-radius:0.9rem; padding:0.85rem; display:flex; flex-direction:column; gap:0.5rem;">
+          <div style="background:rgba(var(--shade-rgb),0.82); border:1px solid ${wItem.masteryActive ? "rgba(var(--accent-rgb),0.55)" : "var(--bg-800)"}; border-radius:0.9rem; padding:0.85rem; display:flex; flex-direction:column; gap:0.5rem;">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-display" style="font-weight:700; font-size:0.9rem; color:var(--text-100);">${wData.name}</span>
                 <span class="pill-badge" style="background:var(--bg-800); color:var(--text-300); border:1px solid var(--bg-700);">${wData.type}</span>
                 <button onclick="toggleWeaponMastery(${idx})"
                   style="padding:0.2rem 0.6rem; border-radius:999px; font-size:0.7rem; font-weight:600; ${wItem.masteryActive
-                    ? "background:rgba(212,175,55,0.22); color:var(--gold-300); border-color:rgba(212,175,55,0.55);"
+                    ? "background:rgba(var(--accent-rgb),0.22); color:var(--gold-300); border-color:rgba(var(--accent-rgb),0.55);"
                     : "background:var(--bg-900); color:var(--text-400); border-color:var(--bg-700);"}">
                   ${wItem.masteryActive ? `★ Maestria Ativa: ${wData.mastery}` : `☆ Ativar Maestria (${wData.mastery.split(" ")[0]})`}
                 </button>
@@ -4643,7 +4569,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
             </div>
 
             ${wItem.masteryActive ? `
-              <div style="background:rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.35); border-radius:0.7rem; padding:0.45rem 0.7rem; font-size:0.72rem; color:var(--gold-300);">
+              <div style="background:rgba(var(--accent-rgb),0.12); border:1px solid rgba(var(--accent-rgb),0.35); border-radius:0.7rem; padding:0.45rem 0.7rem; font-size:0.72rem; color:var(--gold-300);">
                 <strong>Efeito de Maestria (${wData.mastery}):</strong> ${masteryDesc}
               </div>
             ` : ""}
@@ -4695,7 +4621,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         invList.innerHTML = `<p class="text-center" style="font-size:0.76rem; color:var(--text-400); font-style:italic; padding:1.25rem 0;">Mochila vazia. Adicione equipamentos no seletor acima.</p>`;
       } else {
         invList.innerHTML = sheet.inventory.map((it, idx) => `
-          <div class="flex items-center justify-between gap-3" style="padding:0.55rem 0.65rem; background:rgba(8,9,14,0.65); border-radius:0.75rem; border:1px solid var(--bg-800);">
+          <div class="flex items-center justify-between gap-3" style="padding:0.55rem 0.65rem; background:rgba(var(--shade-rgb),0.65); border-radius:0.75rem; border:1px solid var(--bg-800);">
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span style="font-size:0.78rem; font-weight:700; color:var(--text-100);">${esc(it.name)}</span>
@@ -4793,7 +4719,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         eqList.innerHTML = `<p class="text-center" style="font-size:0.76rem; color:var(--text-400); font-style:italic; padding:1.5rem 0;">Nenhuma magia equipada ainda. Use o catálogo ao lado e clique em "+ Equipar".</p>`;
       } else {
         eqList.innerHTML = equippedObjs.map(sp => `
-          <div style="background:rgba(8,9,14,0.85); border:1px solid rgba(147,51,234,0.4); border-radius:0.8rem; padding:0.7rem; display:flex; flex-direction:column; gap:0.35rem;">
+          <div style="background:rgba(var(--shade-rgb),0.85); border:1px solid rgba(147,51,234,0.4); border-radius:0.8rem; padding:0.7rem; display:flex; flex-direction:column; gap:0.35rem;">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-1-5">
@@ -4848,7 +4774,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
       catList.innerHTML = filtered.map(sp => {
         const isEq = (sheet.equippedSpells || []).includes(sp.id);
         return `
-          <div class="flex items-start justify-between gap-2" style="background:rgba(8,9,14,0.68); border:1px solid var(--bg-800); border-radius:0.75rem; padding:0.6rem;">
+          <div class="flex items-start justify-between gap-2" style="background:rgba(var(--shade-rgb),0.68); border:1px solid var(--bg-800); border-radius:0.75rem; padding:0.6rem;">
             <div>
               <div class="flex flex-wrap items-center gap-1-5">
                 <span class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--gold-400);">${sp.level === 0 ? "[Truque]" : `[${sp.level}º]`}</span>
@@ -4860,7 +4786,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
             <button onclick="toggleEquipSpell('${sp.id}')"
               style="padding:0.3rem 0.6rem; font-size:0.7rem; font-weight:700; shrink-0; ${isEq
                 ? "background:rgba(52,211,153,0.2); color:var(--emerald-300); border-color:rgba(52,211,153,0.45);"
-                : "background:var(--bg-800); color:var(--gold-300); border-color:rgba(212,175,55,0.45);"}">
+                : "background:var(--bg-800); color:var(--gold-300); border-color:rgba(var(--accent-rgb),0.45);"}">
               ${isEq ? "✓ Equipada" : "+ Equipar"}
             </button>
           </div>
@@ -4878,7 +4804,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
           const cData = CLASSES_2024[c.className];
           const meetsPrereq = cData.prereqCheck(totalScores);
           return `
-            <div style="background:rgba(8,9,14,0.85); border:1px solid ${c.isPrimary ? "rgba(212,175,55,0.45)" : "rgba(192,132,252,0.45)"}; border-radius:0.85rem; padding:0.8rem; display:flex; flex-direction:column; gap:0.5rem;">
+            <div style="background:rgba(var(--shade-rgb),0.85); border:1px solid ${c.isPrimary ? "rgba(var(--accent-rgb),0.45)" : "rgba(192,132,252,0.45)"}; border-radius:0.85rem; padding:0.8rem; display:flex; flex-direction:column; gap:0.5rem;">
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <span style="font-size:0.65rem; text-transform:uppercase; font-weight:700; color:${c.isPrimary ? "var(--gold-400)" : "var(--purple-300)"};">
@@ -4916,13 +4842,13 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
       let html = "";
       if (speciesData) {
         html += `<div style="color:var(--gold-400); font-weight:700;">Espécie: ${sheet.species} (Tamanho: ${speciesData.size} • Deslocamento: ${speciesData.speed}m)</div>`;
-        html += speciesData.traits.map(t => `<p style="margin:0; background:rgba(8,9,14,0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid var(--bg-800);">${t}</p>`).join("");
+        html += speciesData.traits.map(t => `<p style="margin:0; background:rgba(var(--shade-rgb),0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid var(--bg-800);">${t}</p>`).join("");
       } else {
         html += `<p style="margin:0; color:var(--text-400); font-style:italic;">Nenhuma Espécie selecionada no cabeçalho.</p>`;
       }
       if (bgData) {
         html += `<div style="color:var(--emerald-400); font-weight:700; padding-top:0.35rem;">Talento de Origem (${sheet.background}): ${bgData.feat}</div>`;
-        html += `<p style="margin:0; background:rgba(8,9,14,0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid rgba(52,211,153,0.3);">${bgData.featDesc}</p>`;
+        html += `<p style="margin:0; background:rgba(var(--shade-rgb),0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid rgba(52,211,153,0.3);">${bgData.featDesc}</p>`;
       }
       spBox.innerHTML = html;
 
@@ -4935,7 +4861,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
           return `
             <div style="display:flex; flex-direction:column; gap:0.35rem; padding-bottom:0.5rem; border-bottom:1px solid var(--bg-800);">
               <div style="color:var(--gold-400); font-weight:700;">${clsLabel(c.className)} — Nível ${c.level} (Dado de Vida: ${cData.hitDie})</div>
-              ${cData.features.map(f => `<p style="margin:0; background:rgba(8,9,14,0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid var(--bg-800);">${f}</p>`).join("")}
+              ${cData.features.map(f => `<p style="margin:0; background:rgba(var(--shade-rgb),0.68); padding:0.5rem; border-radius:0.6rem; border:1px solid var(--bg-800);">${f}</p>`).join("")}
               ${subBlock(c)}
             </div>
           `;
@@ -4947,7 +4873,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         customList.innerHTML = `<p class="text-center" style="font-size:0.75rem; color:var(--text-400); font-style:italic; padding:1rem 0;">Nenhum talento adicional ou invocação registrado.</p>`;
       } else {
         customList.innerHTML = sheet.customFeats.map((f, idx) => `
-          <div style="background:rgba(8,9,14,0.82); border:1px solid var(--bg-800); border-radius:0.75rem; padding:0.65rem;">
+          <div style="background:rgba(var(--shade-rgb),0.82); border:1px solid var(--bg-800); border-radius:0.75rem; padding:0.65rem;">
             <div class="flex items-center justify-between">
               <span style="font-size:0.78rem; font-weight:700; color:var(--gold-300);">${esc(f.name)}</span>
               <button onclick="removeCustomFeat(${idx})" class="btn-dark" style="padding:0.15rem 0.45rem; color:var(--rose-300);">✕</button>
@@ -5141,7 +5067,7 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         return;
       }
       box.innerHTML = all.map(c => `
-        <div class="flex items-center justify-between" style="background:rgba(8,9,14,0.9); padding:0.45rem 0.7rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
+        <div class="flex items-center justify-between" style="background:rgba(var(--shade-rgb),0.9); padding:0.45rem 0.7rem; border-radius:0.7rem; border:1px solid var(--bg-800);">
           <div>
             <span style="font-size:0.78rem; font-weight:700; color:${c.isPrimary ? "var(--gold-300)" : "var(--purple-300)"};">${c.className}</span>
             <span style="font-size:0.68rem; color:var(--text-400); margin-left:0.25rem;">(${c.isPrimary ? "Principal" : "Multiclasse"} • ${CLASSES_2024[c.className].hitDie})</span>
@@ -5495,7 +5421,12 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         cleaned = cleaned.slice(firstBrace, lastBrace + 1);
       }
       const parsed = JSON.parse(cleaned);
-      sheet = normalizeImportedCharacter(parsed);
+      const isCharacter = parsed && ["name", "characterName", "character", "scores", "stats", "charClass", "class", "classes"].some(k => k in parsed)
+        && ["character", "scores", "stats", "charClass", "class", "classes"].some(k => k in parsed);
+      if (!isCharacter) throw new Error("este arquivo não é uma ficha de personagem");
+      const imported = normalizeImportedCharacter(parsed);
+      if ((sheet.name || sheet.charClass) && !confirm(`Importar vai substituir a ficha atual${sheet.name ? ` (${sheet.name})` : ""}. Continuar?`)) return;
+      sheet = imported;
       saveSheet();
       renderAll();
       showToast(`⬆️ Ficha "${sheet.name || "Sem Nome"}" importada com sucesso!`);
@@ -5677,9 +5608,9 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
 
     const TUTORIAL_STEPS = [
       {
-        title: "1. Salvamento Triplo à Prova de Perda!",
-        desc: "Agora sua ficha salva automaticamente no localStorage E no banco IndexedDB do navegador. Além disso, o botão '🔗 Copiar Link Salvo' no topo gera um link com toda a sua ficha embutida — basta salvar nos Favoritos (Ctrl+D) ou enviar no WhatsApp para nunca perder nada!",
-        tip: "💡 Se abrir o site dentro de uma prévia temporária ou aba anônima, o indicador no topo avisará em laranja ('Sessão Temporária') para você usar '🔗 Copiar Link Salvo' ou '⬇️ Exportar'.",
+        title: "1. Salvamento Automático",
+        desc: "Agora sua ficha salva automaticamente no localStorage E no banco IndexedDB do navegador. Para guardar uma cópia ou levar a ficha a outro aparelho, use '⬇️ Exportar'.",
+        tip: "💡 Se abrir o site dentro de uma prévia temporária ou aba anônima, o indicador no topo avisará em laranja ('Sessão Temporária') para você usar '⬇️ Exportar'.",
         highlightId: "header-actions",
         tab: "tab-core"
       },
@@ -5808,6 +5739,16 @@ Invocar Celestial|5|Conjuração|Cl,Pa|1 Ação|27m|V,S,M|1 hora|1|Convoca um es
         setTimeout(() => openTutorial(0), 350);
       }
     });
+  </script>
+<script>
+    function applyTheme(name) {
+      const sel = document.getElementById("theme-selector");
+      sel.value = name;
+      if (!sel.value) sel.value = "arcane";
+      document.documentElement.dataset.theme = sel.value;
+      try { localStorage.setItem("grimorio_theme", sel.value); } catch (e) {}
+    }
+    try { applyTheme(localStorage.getItem("grimorio_theme") || "arcane"); } catch (e) {}
   </script>
 </body>
 </html>
